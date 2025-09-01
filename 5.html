@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Comic Strip Viewer</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color:#fdf5e3;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #ff4500;
+            margin-bottom: 20px;
+        }
+        #comic-container {
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+            border: 4px solid #ff6347;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #comic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        select, input[type="range"], button {
+            margin: 5px;
+            padding: 5px 10px;
+            font-size: 16px;
+        }
+        #zoomValue {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Comic Strip Viewer</h1>
+    <div id="comic-container">
+        <img id="comic" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqCguYMd4tSMMfoz-IiEgGOqnhJG7WHDyo-R_HzOlO00N0cr-LtZWA0ohVBaMM2F2XuIA&usqp=CAU" alt="Comic Panel">
+    </div>
+    <div class="controls">
+        <button onclick="prevPanel()">⬅ Previous</button>
+        <button onclick="nextPanel()">Next ➡</button><br>
+
+        <label>Zoom: <span id="zoomValue">100%</span></label><br>
+        <input type="range" id="zoomSlider" min="50" max="150" value="100" oninput="adjustZoom()"><br>
+
+        <label>Select Comic Strip:</label>
+        <select id="comicSelect" onchange="changeComic()">
+            <option value="1">Comic Strip 1</option>
+            <option value="2">Comic Strip 2</option>
+        </select>
+    </div>
+
+    <script>
+        const comics = {
+            1: [
+                "https://via.placeholder.com/400x400?text=Comic+1+Panel+1",
+                "https://via.placeholder.com/400x400?text=Comic+1+Panel+2",
+                "https://via.placeholder.com/400x400?text=Comic+1+Panel+3"
+            ],
+            2: [
+                "https://via.placeholder.com/400x400?text=Comic+2+Panel+1",
+                "https://via.placeholder.com/400x400?text=Comic+2+Panel+2",
+                "https://via.placeholder.com/400x400?text=Comic+2+Panel+3"
+            ],
+        };
+
+        let currentComic = 1;
+        let currentPanel = 0;
+
+        const comicImg = document.getElementById("comic");
+        const zoomSlider = document.getElementById("zoomSlider");
+        const zoomValue = document.getElementById("zoomValue");
+
+        function nextPanel() {
+            const panels = comics[currentComic];
+            currentPanel = (currentPanel + 1) % panels.length;
+            comicImg.src = panels[currentPanel];
+        }
+
+        function prevPanel() {
+            const panels = comics[currentComic];
+            currentPanel = (currentPanel - 1 + panels.length) % panels.length;
+            comicImg.src = panels[currentPanel];
+        }
+
+        function adjustZoom() {
+            let zoom = zoomSlider.value;
+            comicImg.style.width = zoom + "%";
+            comicImg.style.height = zoom + "%";
+            zoomValue.innerText = zoom + "%";
+        }
+
+        function changeComic() {
+            const select = document.getElementById("comicSelect");
+            currentComic = parseInt(select.value);
+            currentPanel = 0;
+            comicImg.src = comics[currentComic][currentPanel];
+            zoomSlider.value = 100;
+            adjustZoom();
+        }
+    </script>
+</body>
+</html>
